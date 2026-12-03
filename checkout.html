@@ -99,10 +99,6 @@
         nav > div > div { display: flex; align-items: center; }
         nav a { color: #374151; font-weight: 600; }
         nav a:hover { color: #d97706; text-decoration: none; }
-        #openingBanner { background: linear-gradient(90deg, #b45309, #dc2626); color: #fff; padding: 16px 20px; }
-        #openingBanner > div { width: min(1120px, 100%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-        #openingBanner h3, #openingBanner p { margin: 0 0 4px; }
-        #openingBanner button { border: 0; background: transparent; color: #fff; font-size: 20px; cursor: pointer; }
         section { padding: 64px 20px; }
         section > div { width: min(1120px, 100%); margin: 0 auto; }
         section h1 { margin: 0 0 32px; color: #151515; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(40px, 6vw, 58px); line-height: 1; }
@@ -112,7 +108,6 @@
         @media (max-width: 768px) {
             nav > div { min-height: 68px; padding: 0 16px; }
             nav img { width: 130px; height: 48px; }
-            #openingBanner > div { align-items: flex-start; flex-direction: column; }
             section { padding: 44px 16px; }
         }
     </style>
@@ -132,208 +127,70 @@
         </div>
     </nav>
 
-    <!-- Opening Soon Banner -->
-    <div id="openingBanner" class="bg-gradient-to-r from-orange-500 to-red-600 text-white px-4 py-4 shadow-lg">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <div class="flex-1">
-                <h3 class="font-bold text-lg mb-1">🎉 Sportswear Store Opening Soon!</h3>
-                <p class="text-sm">Shop No. 2, Opposite Post Office, Pakkirithakka, Tirupathur Main Road, Jolarpattai – 635853</p>
-            </div>
-            <div class="flex gap-2">
-                <a href="https://www.google.com/maps/search/?api=1&query=Shop+No.+2,+Opposite+Post+Office,+Pakkirithakka,+Tirupathur+Main+Road,+Jolarpattai+635853" target="_blank" rel="noopener noreferrer" class="bg-white text-red-600 font-bold px-4 py-2 rounded hover:bg-gray-100 transition text-sm">
-                    View on Map
-                </a>
-                <button onclick="closeBanner()" class="text-white hover:text-gray-200 text-xl font-bold">
-                    ✕
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Checkout Section -->
     <section class="py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <h1 class="text-4xl font-bold mb-8">Checkout</h1>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Checkout Form -->
-                <div class="md:col-span-2">
-                    <form id="checkoutForm" class="bg-white rounded-lg shadow-md p-6 space-y-6">
-                        <!-- Customer Information -->
+            <form id="checkoutForm" class="bg-white rounded-lg shadow-md p-6 space-y-6">
                         <div>
                             <h2 class="text-2xl font-bold mb-4">Delivery Address</h2>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block font-medium mb-2">Full Name *</label>
-                                    <input type="text" id="fullName" required class="w-full border border-gray-300 rounded px-3 py-2">
+                                    <label class="block font-medium mb-2">Door/Building Number *</label>
+                                    <input type="text" id="doorNumber" autocomplete="address-line1" required class="w-full border border-gray-300 rounded px-3 py-2">
                                 </div>
                                 <div>
-                                    <label class="block font-medium mb-2">Mobile Number *</label>
-                                    <input type="tel" id="mobile" required class="w-full border border-gray-300 rounded px-3 py-2">
+                                    <label class="block font-medium mb-2">Street Name *</label>
+                                    <input type="text" id="street" autocomplete="address-line2" required class="w-full border border-gray-300 rounded px-3 py-2">
                                 </div>
                                 <div>
-                                    <label class="block font-medium mb-2">Email *</label>
-                                    <input type="email" id="email" required class="w-full border border-gray-300 rounded px-3 py-2">
+                                    <label class="block font-medium mb-2">Area Name *</label>
+                                    <input type="text" id="area" required class="w-full border border-gray-300 rounded px-3 py-2">
                                 </div>
                                 <div>
-                                    <label class="block font-medium mb-2">Password *</label>
-                                    <input type="password" id="password" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Create a secure password">
+                                    <label class="block font-medium mb-2">City/Town Name *</label>
+                                    <input type="text" id="city" autocomplete="address-level2" required class="w-full border border-gray-300 rounded px-3 py-2">
                                 </div>
                                 <div>
-                                    <label class="block font-medium mb-2">Pincode *</label>
-                                    <input type="text" id="pincode" required class="w-full border border-gray-300 rounded px-3 py-2">
+                                    <label class="block font-medium mb-2">Block/Taluk Name *</label>
+                                    <input type="text" id="taluk" required class="w-full border border-gray-300 rounded px-3 py-2">
+                                </div>
+                                <div>
+                                    <label class="block font-medium mb-2">6-Digit PIN Code *</label>
+                                    <input type="text" id="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{6}" maxlength="6" title="Enter a 6-digit PIN code" required class="w-full border border-gray-300 rounded px-3 py-2">
+                                </div>
+                                <div>
+                                    <label class="block font-medium mb-2">District Name *</label>
+                                    <input type="text" id="district" required class="w-full border border-gray-300 rounded px-3 py-2">
                                 </div>
                             </div>
 
-                            <div class="mt-4">
-                                <label class="block font-medium mb-2">Address *</label>
-                                <textarea id="address" required rows="3" class="w-full border border-gray-300 rounded px-3 py-2"></textarea>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                                <div>
-                                    <label class="block font-medium mb-2">City *</label>
-                                    <input type="text" id="city" required class="w-full border border-gray-300 rounded px-3 py-2">
-                                </div>
-                                <div>
-                                    <label class="block font-medium mb-2">State *</label>
-                                    <input type="text" id="state" required class="w-full border border-gray-300 rounded px-3 py-2">
-                                </div>
-                            </div>
-
-                            <div class="mt-4">
-                                <label class="block font-medium mb-2">Order Notes (Optional)</label>
-                                <textarea id="orderNotes" rows="2" class="w-full border border-gray-300 rounded px-3 py-2"></textarea>
-                            </div>
+                            <p class="mt-4 rounded bg-gray-100 px-3 py-3 text-sm text-gray-700"><strong>State:</strong> Tamil Nadu <span aria-hidden="true">&middot;</span> <strong>Country:</strong> India</p>
                         </div>
 
-                        <!-- Payment Information -->
-                        <div class="border-t pt-6">
-                            <h2 class="text-2xl font-bold mb-4">UPI Payment</h2>
-                            
-                            <div class="bg-blue-50 p-4 rounded mb-4">
-                                <p class="text-sm text-gray-700 mb-2"><strong>Pay to:</strong> 9360232991@okbizaxis</p>
-                                <p class="text-sm text-gray-700"><strong>Enter the UTR number below after payment</strong></p>
-                            </div>
-
-                            <div>
-                                <label class="block font-medium mb-2">UTR Number *</label>
-                                <input type="text" id="utrNumber" required placeholder="Enter the 12-digit UTR from your payment"
-                                       class="w-full border border-gray-300 rounded px-3 py-2">
-                            </div>
-
-                            <div class="mt-4">
-                                <label class="block font-medium mb-2">Payment Screenshot (Optional)</label>
-                                <input type="file" id="paymentScreenshot" accept="image/jpeg,image/png,image/webp"
-                                       class="w-full border border-gray-300 rounded px-3 py-2">
-                                <p class="text-xs text-gray-500 mt-1">Supported formats: JPG, PNG, WEBP (Max 5MB)</p>
-                            </div>
-                        </div>
-
-                        <!-- QR Code -->
-                        <div class="bg-gray-100 p-6 rounded text-center">
-                            <p class="font-bold mb-4">Scan QR Code to Pay</p>
-                            <img id="qrCode" src="" alt="LookStylo UPI payment QR code" class="w-48 h-48 mx-auto">
-                            <p class="mt-3 text-sm text-gray-700"><strong>UPI ID:</strong> 9360232991@okbizaxis</p>
-                        </div>
-
-                        <button type="button" id="whatsappOrderButton" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded transition">
-                            Confirm Order Through WhatsApp
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Order Summary -->
-                <div class="bg-white rounded-lg shadow-md p-6 h-fit">
-                    <h2 class="text-xl font-bold mb-4">Order Summary</h2>
-                    <div id="orderSummary" class="space-y-3 mb-6 border-b pb-4">
-                        <!-- Items will be loaded here -->
-                    </div>
-                    <div class="space-y-2 border-t pt-4">
-                        <div class="flex justify-between text-sm"><span>Subtotal:</span><span>₹<span id="subtotalAmount">0</span></span></div>
-                        <div class="flex justify-between text-sm"><span>Tamil Nadu courier charge:</span><span>₹70.00</span></div>
-                        <div class="flex justify-between items-center pt-2"><span class="text-lg font-bold">Total:</span><span class="text-2xl font-bold text-purple-700">₹<span id="totalAmount">0</span></span></div>
-                    </div>
-                </div>
-            </div>
+                <button type="submit" id="whatsappOrderButton" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded transition">
+                    Send Address to WhatsApp
+                </button>
+            </form>
         </div>
     </section>
 
-    <script>
-        function closeBanner() {
-            document.getElementById('openingBanner').style.display = 'none';
-        }
-    </script>
-
     <script type="module">
-        const TAMIL_NADU_COURIER_CHARGE = 70;
-
-            // Generate UPI QR code (server-side proxy)
-            function generateQRCode() {
-                const upiLink = "upi://pay?pa=9360232991@okbizaxis&pn=LookStylo&tr=LookStylo";
-                const encodedUpi = encodeURIComponent(upiLink);
-                const qrCode = document.getElementById('qrCode');
-                const primaryQrUrl = `https://quickchart.io/qr?size=220&margin=2&text=${encodedUpi}`;
-                const fallbackQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodedUpi}`;
-                qrCode.onerror = () => {
-                    if (qrCode.src !== fallbackQrUrl) {
-                        qrCode.src = fallbackQrUrl;
-                    } else {
-                        qrCode.alt = 'QR unavailable. Pay using UPI ID 9360232991@okbizaxis.';
-                    }
-                };
-                qrCode.src = primaryQrUrl;
-            }
-
-        // Load cart and display items
-        function loadOrderSummary() {
-            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-            const summaryDiv = document.getElementById('orderSummary');
-            const subtotalSpan = document.getElementById('subtotalAmount');
-            const totalSpan = document.getElementById('totalAmount');
-
-            let total = 0;
-            let html = '';
-
-            cart.forEach(item => {
-                const itemTotal = item.price * item.quantity;
-                total += itemTotal;
-                html += `
-                    <div class="text-sm border-b pb-2 mb-2">
-                        <p class="font-medium">${item.name}</p>
-                        <p class="text-gray-600 text-xs">Size: ${item.size} | Color: ${item.color}</p>
-                        <p class="text-gray-600">₹${item.price} x ${item.quantity} = ₹${itemTotal}</p>
-                    </div>
-                `;
-            });
-
-            summaryDiv.innerHTML = html || '<p class="text-gray-500">No items in cart</p>';
-            subtotalSpan.textContent = total.toFixed(2);
-            totalSpan.textContent = (total + TAMIL_NADU_COURIER_CHARGE).toFixed(2);
-        }
-
-        document.getElementById('whatsappOrderButton').addEventListener('click', () => {
-            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-            if (!cart.length) {
-                alert('Your cart is empty!');
-                return;
-            }
-
-            const items = cart.map(item => `${item.name} | Size: ${item.size || '-'} | Color: ${item.color || '-'} | Qty: ${item.quantity} | ₹${item.price}`).join('\n');
-            const subtotal = cart.reduce((sum, item) => sum + (Number(item.price) * Number(item.quantity)), 0);
-            const total = subtotal + TAMIL_NADU_COURIER_CHARGE;
-            const name = document.getElementById('fullName').value.trim() || 'Not provided';
-            const mobile = document.getElementById('mobile').value.trim() || 'Not provided';
-            const address = document.getElementById('address').value.trim() || 'Not provided';
-            const utr = document.getElementById('utrNumber').value.trim() || 'Not provided';
-            const message = `*LookStylo Order Confirmation Request*\n\nPlease confirm my order.\n\n*Customer:* ${name}\n*Mobile:* ${mobile}\n*Address:* ${address}\n*UTR:* ${utr}\n\n*Items:*\n${items}\n\n*Subtotal:* ₹${subtotal.toFixed(2)}\n*Tamil Nadu courier charge:* ₹${TAMIL_NADU_COURIER_CHARGE.toFixed(2)}\n*Total:* ₹${total.toFixed(2)}`;
+        document.getElementById('checkoutForm').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const doorNumber = document.getElementById('doorNumber').value.trim();
+            const street = document.getElementById('street').value.trim();
+            const area = document.getElementById('area').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const taluk = document.getElementById('taluk').value.trim();
+            const pincode = document.getElementById('pincode').value.trim();
+            const district = document.getElementById('district').value.trim();
+            const address = `Door/Building Number: ${doorNumber}\nStreet: ${street}\nArea: ${area}\nCity/Town: ${city}\nBlock/Taluk: ${taluk}\nPIN Code: ${pincode}\nDistrict: ${district}\nState: Tamil Nadu\nCountry: India`;
+            const message = `*Delivery Address*\n\n${address}`;
             window.open(`https://wa.me/918680857511?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
         });
-
-        // Generate QR code on load
-        generateQRCode();
-        loadOrderSummary();
     </script>
 </body>
 </html>

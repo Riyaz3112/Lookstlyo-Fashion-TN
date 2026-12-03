@@ -35,6 +35,10 @@
         .product-card { transition: box-shadow .25s ease, transform .25s ease; border: 1px solid rgba(17,17,17,.06); border-radius: 24px; overflow: hidden; box-shadow: 0 12px 30px rgba(17,17,17,.04); background: rgba(255,255,255,.94); }
         .product-card:hover { box-shadow: 0 24px 50px rgba(21,21,21,.14); transform: translateY(-5px); }
         .store-card, .info-card { border: 1px solid var(--line); background: #f7f5f1; border-radius: 22px; box-shadow: 0 12px 28px rgba(17,17,17,.04); }
+        .branch-photo-thumbnails { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; padding: .75rem; background: #fff; }
+        .branch-photo-thumb { overflow: hidden; border: 2px solid transparent; border-radius: 8px; background: #ebe8e2; cursor: pointer; }
+        .branch-photo-thumb[aria-pressed="true"] { border-color: var(--gold-deep); }
+        .branch-photo-thumb img { width: 100%; height: 4.25rem; object-fit: cover; }
         .product-card .p-5 { padding: 1.2rem 1.2rem 1.35rem; }
         .product-card h3 { letter-spacing: -.03em; }
         header nav a { position: relative; }
@@ -49,7 +53,7 @@
     <header class="sticky top-0 z-50 border-b border-black/10 bg-[#f7f3ed]/95 backdrop-blur-xl">
         <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
             <a href="#home" class="brand-shell" aria-label="LookStylo Clothing home"><img src="slazzer-preview-x2n1h.png" alt="LookStylo Clothing logo" class="brand-mark" onerror="this.style.display='none'"><span class="brand-wordmark"><strong>LOOKSTYLO</strong><small>Fashion</small></span></a>
-            <nav class="hidden items-center gap-8 text-[11px] font-bold uppercase tracking-[.18em] text-black/75 md:flex"><a href="#home" class="transition hover:text-amber-700">Home</a><a href="shop.html" class="transition hover:text-amber-700">Products</a><a href="#store" class="transition hover:text-amber-700">Visit Us</a><a href="cart.html" class="transition hover:text-amber-700">Cart</a></nav>
+            <nav class="hidden items-center gap-8 text-[11px] font-bold uppercase tracking-[.18em] text-black/75 md:flex"><a href="#home" class="transition hover:text-amber-700">Home</a><a href="shop.html" class="transition hover:text-amber-700">Products</a><a href="#store" class="transition hover:text-amber-700">Visit Us</a><a href="checkout.html" class="transition hover:text-amber-700">Order on WhatsApp</a></nav>
             <a href="https://wa.me/c/918680857511" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-2 bg-[#151515] px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-amber-700 sm:flex"><i data-lucide="message-circle" width="16" height="16"></i> WhatsApp Catalog</a>
             <a href="shop.html" class="md:hidden" aria-label="Shop products"><i data-lucide="shopping-bag" width="23" height="23"></i></a>
         </div>
@@ -59,19 +63,155 @@
         <section class="border-b border-black/10 bg-white"><div class="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 py-4 sm:grid-cols-3 sm:px-8"><div class="stat-card flex items-center gap-4 px-6 py-7"><span class="text-3xl font-black text-amber-600">01</span><div><p class="text-xs font-bold uppercase tracking-[.2em]">New Arrivals</p><p class="mt-1 text-sm text-black/55">Fresh styles, just in</p></div></div><div class="stat-card flex items-center gap-4 px-6 py-7"><span class="text-3xl font-black text-amber-600">02</span><div><p class="text-xs font-bold uppercase tracking-[.2em]">Best Selling</p><p class="mt-1 text-sm text-black/55">Customer favourites</p></div></div><div class="stat-card flex items-center gap-4 px-6 py-7"><span class="text-3xl font-black text-amber-600">03</span><div><p class="text-xs font-bold uppercase tracking-[.2em]">Bulk Offers</p><p class="mt-1 text-sm text-black/55">Made for your team</p></div></div></div></section>
         <section id="products" class="grain py-20 sm:py-28"><div class="mx-auto max-w-7xl px-5 sm:px-8"><div class="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p class="mb-3 text-xs font-bold uppercase tracking-[.3em] text-amber-700">The LookStylo edit</p><h2 class="display text-5xl sm:text-6xl">Explore our products</h2></div><a href="shop.php" class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider underline decoration-amber-600 decoration-2 underline-offset-8">View all products <i data-lucide="arrow-up-right" width="17" height="17"></i></a></div><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"><a href="shop.php" class="product-card group overflow-hidden bg-white"><div class="relative aspect-[4/5] overflow-hidden bg-[#ebe8e2]"><img src="IMG11.jpeg" alt="Premium branded jersey" class="h-full w-full object-cover"><span class="absolute left-3 top-3 bg-amber-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">New</span></div><div class="p-5"><p class="text-[10px] font-bold uppercase tracking-[.22em] text-black/45">Sportswear</p><h3 class="mt-2 text-lg font-bold">Branded Jersey</h3><p class="mt-3 text-sm font-semibold">From ₹299</p></div></a><a href="shop.php" class="product-card group overflow-hidden bg-white"><div class="relative aspect-[4/5] overflow-hidden bg-[#ebe8e2]"><img src="IMG111.jpeg" alt="NS Basic shorts" class="h-full w-full object-cover"><span class="absolute left-3 top-3 bg-[#151515] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Popular</span></div><div class="p-5"><p class="text-[10px] font-bold uppercase tracking-[.22em] text-black/45">Everyday wear</p><h3 class="mt-2 text-lg font-bold">NS Basic Shorts</h3><p class="mt-3 text-sm font-semibold">Premium lycra fabric</p></div></a><a href="shop.php" class="product-card group overflow-hidden bg-white"><div class="relative aspect-[4/5] overflow-hidden bg-[#ebe8e2]"><img src="IMG101.jpeg" alt="VISCO SHIRT" class="h-full w-full object-cover"></div><div class="p-5"><p class="text-[10px] font-bold uppercase tracking-[.22em] text-black/45">Casual Wear</p><h3 class="mt-2 text-lg font-bold">Alienze  Shirts</h3><p class="mt-3 text-sm font-semibold">Viscous Fabric</p></div></a><a href="shop.php" class="product-card group flex min-h-full flex-col justify-between bg-[#151515] p-6 text-white"><div><i data-lucide="layers" class="mb-12 text-amber-400" width="32" height="32"></i><p class="text-[10px] font-bold uppercase tracking-[.22em] text-white/50">More to discover</p><h3 class="display mt-3 text-4xl leading-none">Shop the full collection.</h3></div><span class="mt-10 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-amber-400">View catalogue <i data-lucide="arrow-up-right" width="17" height="17"></i></span></a></div></div></section>
         <section class="bg-amber-600 py-16 text-white sm:py-20"><div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center"><div><p class="mb-3 text-xs font-bold uppercase tracking-[.3em] text-black/60">For teams, events &amp; businesses</p><h2 class="display max-w-2xl text-4xl leading-tight sm:text-5xl">Need custom shirts or a bulk order?</h2></div><a href="https://wa.me/c/918680857511?text=Hi%20LookStylo%2C%20I%20want%20to%20place%20a%20bulk%20order." target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-3 bg-[#151515] px-6 py-4 text-sm font-bold uppercase tracking-wider transition hover:bg-white hover:text-black">Talk to us <i data-lucide="message-circle" width="18" height="18"></i></a></div></section>
-        <section id="store" class="bg-white py-20 sm:py-28"><div class="mx-auto max-w-7xl px-5 sm:px-8"><div class="mb-12"><p class="mb-3 text-xs font-bold uppercase tracking-[.3em] text-amber-700">Come say hello</p><h2 class="display text-5xl sm:text-6xl">Visit our stores</h2><p class="mt-6 max-w-xl text-base leading-7 text-black/60">Find the latest LookStylo styles in person, get help with sizing, or talk to our team about a custom order.</p></div><div class="grid gap-8 lg:grid-cols-2"><article class="overflow-hidden border border-black/10 bg-[#f7f5f1]"><div class="relative h-72 overflow-hidden bg-[#ebe8e2]"><img src="image.jpeg" alt="LookStylo Jolarpattai store" class="h-full w-full object-cover"></div><div class="p-7"><p class="text-xs font-bold uppercase tracking-[.25em] text-amber-700">01 / Jolarpattai</p><h3 class="display mt-2 text-3xl">Jolarpattai Branch</h3><p class="mt-5 flex gap-3 text-sm leading-6 text-black/65"><i data-lucide="map-pin" class="mt-1 shrink-0 text-amber-600" width="20" height="20"></i><span>Shop No. 2, Opposite Post Office, Pakkirithakka, Tirupathur Main Road, Jolarpattai - 635853</span></p><a href="https://www.google.com/maps/search/?api=1&query=Shop+No.+2,+Opposite+Post+Office,+Pakkirithakka,+Tirupathur+Main+Road,+Jolarpattai+635853" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 border-b-2 border-amber-600 pb-2 text-sm font-bold uppercase tracking-wider">Get directions <i data-lucide="arrow-up-right" width="17" height="17"></i></a></div></article><article class="overflow-hidden border border-black/10 bg-[#f7f5f1]"><div class="relative h-72 overflow-hidden bg-[#ebe8e2]"><img src="1010.jpeg" alt="LookStylo Tirupathur store" class="h-full w-full object-cover"></div><div class="p-7"><p class="text-xs font-bold uppercase tracking-[.25em] text-amber-700">02 / Tirupathur</p><h3 class="display mt-2 text-3xl">Tirupathur Branch</h3><p class="mt-5 flex gap-3 text-sm leading-6 text-black/65"><i data-lucide="map-pin" class="mt-1 shrink-0 text-amber-600" width="20" height="20"></i><span>LookStylo Fashion, No. 18, Sacred Heart College Shopping Complex, Opp. Poorvika, Vaniyambadi Main Road, Tirupathur - 635601</span></p><a href="https://www.google.com/maps/search/?api=1&query=No.+18,+Sacred+Heart+College+Shopping+Complex,+Opp.+Poorvika,+Vaniyambadi+Main+Road,+Tirupathur+635601" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 border-b-2 border-amber-600 pb-2 text-sm font-bold uppercase tracking-wider">Get directions <i data-lucide="arrow-up-right" width="17" height="17"></i></a></div></article></div><div class="mt-8 flex flex-wrap gap-6 text-sm text-black/65"><span class="flex items-center gap-2"><i data-lucide="phone" class="text-amber-600" width="18" height="18"></i> +91 8680857511</span><span class="flex items-center gap-2"><i data-lucide="clock" class="text-amber-600" width="18" height="18"></i> Open daily, 09:30 AM - 10:00 PM</span></div></div></section>
+        <section id="store" class="bg-white py-20 sm:py-28">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8">
+                <div class="mb-12">
+                    <p class="mb-3 text-xs font-bold uppercase tracking-[.3em] text-amber-700">Come say hello</p>
+                    <h2 class="display text-5xl sm:text-6xl">Visit our store</h2>
+                    <p class="mt-6 max-w-xl text-base leading-7 text-black/60">Find the latest LookStylo styles in person, get help with sizing, or talk to our team about a custom order.</p>
+                </div>
+                <div class="grid gap-8 sm:max-w-2xl">
+                    <article class="overflow-hidden border border-black/10 bg-[#f7f5f1]">
+                        <div class="relative h-72 overflow-hidden bg-[#ebe8e2]">
+                            <img id="tirupathurBranchPhoto" src="TPT01.jpeg" alt="LookStylo Tirupathur branch exterior" class="h-full w-full object-cover">
+                        </div>
+                        <div class="branch-photo-thumbnails" role="group" aria-label="Tirupathur Branch photos">
+                            <button type="button" class="branch-photo-thumb" data-photo="TPT01.jpeg" data-alt="LookStylo Tirupathur branch exterior at night" aria-label="View Tirupathur branch photo 1" aria-pressed="true"><img src="TPT01.jpeg" alt=""></button>
+                            <button type="button" class="branch-photo-thumb" data-photo="TPT02.jpeg" data-alt="Clothing shelves at LookStylo Tirupathur branch" aria-label="View Tirupathur branch photo 2" aria-pressed="false"><img src="TPT02.jpeg" alt=""></button>
+                            <button type="button" class="branch-photo-thumb" data-photo="TPT03.jpeg" data-alt="Interior of LookStylo Tirupathur branch" aria-label="View Tirupathur branch photo 3" aria-pressed="false"><img src="TPT03.jpeg" alt=""></button>
+                            <button type="button" class="branch-photo-thumb" data-photo="TPT04.jpeg" data-alt="Clothing display at LookStylo Tirupathur branch" aria-label="View Tirupathur branch photo 4" aria-pressed="false"><img src="TPT04.jpeg" alt=""></button>
+                            <button type="button" class="branch-photo-thumb" data-photo="TPT05.jpeg" data-alt="LookStylo Tirupathur branch clothing selection" aria-label="View Tirupathur branch photo 5" aria-pressed="false"><img src="TPT05.jpeg" alt=""></button>
+                        </div>
+                        <div class="p-7">
+                            <p class="text-xs font-bold uppercase tracking-[.25em] text-amber-700">02 / Tirupathur</p>
+                            <h3 class="display mt-2 text-3xl">Tirupathur Branch</h3>
+                            <p class="mt-5 flex gap-3 text-sm leading-6 text-black/65"><i data-lucide="map-pin" class="mt-1 shrink-0 text-amber-600" width="20" height="20"></i><span>LookStylo Fashion, No. 18, Sacred Heart College Shopping Complex, Opp. Poorvika, Vaniyambadi Main Road, Tirupathur - 635601</span></p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=No.+18,+Sacred+Heart+College+Shopping+Complex,+Opp.+Poorvika,+Vaniyambadi+Main+Road,+Tirupathur+635601" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 border-b-2 border-amber-600 pb-2 text-sm font-bold uppercase tracking-wider">Get directions <i data-lucide="arrow-up-right" width="17" height="17"></i></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="mt-8 flex flex-wrap gap-6 text-sm text-black/65">
+                    <span class="flex items-center gap-2"><i data-lucide="phone" class="text-amber-600" width="18" height="18"></i> +91 8680857511</span>
+                    <span class="flex items-center gap-2"><i data-lucide="clock" class="text-amber-600" width="18" height="18"></i> Open daily, 09:30 AM - 10:00 PM</span>
+                </div>
+            </div>
+        </section>
     </main>
-    <footer class="bg-[#151515] py-12 text-white"><div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-end md:justify-between"><div><p class="text-xl font-black tracking-[.2em]">LOOKSTYLO</p><p class="mt-3 text-sm text-white/50">Style without limits.</p></div><div class="flex flex-wrap gap-6 text-xs font-bold uppercase tracking-wider text-white/70"><a href="shop.php" class="hover:text-amber-400">Products</a><a href="cart.php" class="hover:text-amber-400">Cart</a><a href="my-orders.php" class="hover:text-amber-400">My Orders</a><a href="https://wa.me/c/918680857511" class="hover:text-amber-400">WhatsApp</a></div><p class="text-xs text-white/40">&copy; <span id="year"></span> LookStylo Clothing</p></div></footer>
+    <footer class="bg-[#151515] py-12 text-white"><div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-end md:justify-between"><div><p class="text-xl font-black tracking-[.2em]">LOOKSTYLO</p><p class="mt-3 text-sm text-white/50">Style without limits.</p></div><div class="flex flex-wrap gap-6 text-xs font-bold uppercase tracking-wider text-white/70"><a href="shop.html" class="hover:text-amber-400">Products</a><a href="checkout.html" class="hover:text-amber-400">Order on WhatsApp</a><a href="my-orders.php" class="hover:text-amber-400">My Orders</a><a href="https://wa.me/c/918680857511" class="hover:text-amber-400">WhatsApp</a></div><p class="text-xs text-white/40">&copy; <span id="year"></span> LookStylo Clothing</p></div></footer>
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
         document.addEventListener('DOMContentLoaded', function () {
-            const jolarpattaiHeading = Array.from(document.querySelectorAll('h3')).find((heading) => heading.textContent.trim() === 'Jolarpattai Branch');
-            if (jolarpattaiHeading && !jolarpattaiHeading.previousElementSibling?.classList.contains('branch-status')) {
-                const branchStatus = document.createElement('p');
-                branchStatus.className = 'branch-status mt-3 inline-flex w-fit bg-red-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[.18em] text-red-700';
-                branchStatus.textContent = 'Closed - Opening Soon';
-                jolarpattaiHeading.parentElement.insertBefore(branchStatus, jolarpattaiHeading);
-            }
+            const branchPhoto = document.getElementById('tirupathurBranchPhoto');
+            document.querySelectorAll('.branch-photo-thumb').forEach((button) => {
+                button.addEventListener('click', () => {
+                    branchPhoto.src = button.dataset.photo;
+                    branchPhoto.alt = button.dataset.alt;
+                    document.querySelectorAll('.branch-photo-thumb').forEach((thumbnail) => {
+                        thumbnail.setAttribute('aria-pressed', String(thumbnail === button));
+                    });
+                });
+            });
+            const streetwearArrivals = [
+                { name: 'BARREL BAGGY', image: '161.jpeg', sizes: '28,30,32,34,36', description: 'Barrel-fit baggy pants | Waist sizes: 28, 30, 32, 34, 36' },
+                { name: 'DOUBLE BUTTON GORKHA PANT', image: '158.jpeg', sizes: '28,30,32,34,36', description: 'Double button Gorkha pant | Waist sizes: 28-36' },
+                { name: 'DOCTOR SLEEVE T-SHIRT', image: '111.jpeg', sizes: 'M,L,XL', description: '240 GSM cotton | Premium quality | Sizes: M, L, XL' },
+                { name: 'OVERSIZED BOXY BAGGY FULL-HAND SHIRT', image: '116.jpeg', sizes: 'M,L,XL', description: 'Premium stripes cotton | Trendy neck tie model | Sizes: M, L, XL' },
+                { name: 'FRONT & BACK BOTTOM PRINT BAGGY SHIRT', image: '130.jpeg', sizes: 'M,L,XL', description: 'Imported cotton linen | 9 designs | 9 colours | Sizes: M, L, XL' },
+                { name: 'ACIDWASH OVERSIZED T-SHIRT', image: '139.jpeg', sizes: 'M,L,XL', description: 'Cotton loopknit acid wash | Printed drop shoulder fit | 8 designs | Sizes: M, L, XL' },
+                { name: 'CHANDRA PRINT BAGGY SHIRT', image: '149.jpeg', sizes: 'M,L,XL', description: 'Premium Chandra back print | Oversized baggy fit | Sizes: M, L, XL' }
+            ];
+            const arrivalsSection = document.createElement('section');
+            arrivalsSection.id = 'new-streetwear';
+            arrivalsSection.className = 'grain border-t border-black/10 py-20 sm:py-28';
+            arrivalsSection.setAttribute('aria-labelledby', 'new-streetwear-title');
+            arrivalsSection.innerHTML = `
+                <div class="mx-auto max-w-7xl px-5 sm:px-8">
+                    <div class="mb-12">
+                        <p class="mb-3 text-xs font-bold uppercase tracking-[.3em] text-amber-700">Fresh arrivals</p>
+                        <h2 id="new-streetwear-title" class="display text-5xl sm:text-6xl">New streetwear drop</h2>
+                    </div>
+                    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        ${streetwearArrivals.map((product) => `
+                            <article class="product-card overflow-hidden bg-white">
+                                <a href="shop.html#products" aria-label="View ${product.name} in the shop">
+                                    <div class="relative aspect-[4/5] overflow-hidden bg-[#ebe8e2]">
+                                        <img src="${product.image}" alt="${product.name}" class="h-full w-full object-cover">
+                                        <span class="absolute left-3 top-3 bg-amber-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">New</span>
+                                    </div>
+                                </a>
+                                <div class="p-5">
+                                    <h3 class="text-lg font-bold">${product.name}</h3>
+                                    <p class="mt-3 min-h-12 text-sm leading-6 text-black/60">${product.description}</p>
+                                    <button type="button" class="whatsapp-inquiry-btn mt-5 inline-flex w-full items-center justify-center bg-[#151515] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-amber-700" data-product-name="${product.name}" data-product-sizes="${product.sizes}">WhatsApp for price</button>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            const productsSection = document.getElementById('products');
+            if (productsSection) productsSection.insertAdjacentElement('afterend', arrivalsSection);
+            const inquiryPopup = document.createElement('div');
+            inquiryPopup.id = 'whatsappInquiryPopup';
+            inquiryPopup.className = 'fixed inset-0 z-[130] hidden items-center justify-center bg-black/70 p-4';
+            inquiryPopup.setAttribute('role', 'dialog');
+            inquiryPopup.setAttribute('aria-modal', 'true');
+            inquiryPopup.setAttribute('aria-labelledby', 'whatsappInquiryTitle');
+            inquiryPopup.innerHTML = `
+                <div class="relative w-full max-w-md rounded-3xl bg-[#f8f4ef] p-7 shadow-2xl sm:p-9">
+                    <button id="closeWhatsAppInquiry" type="button" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-xl text-white" aria-label="Close price inquiry">&times;</button>
+                    <p class="mb-2 text-xs font-bold uppercase tracking-[.3em] text-amber-700">Price inquiry</p>
+                    <h2 id="whatsappInquiryTitle" class="display pr-10 text-3xl leading-tight">Choose your size and colour</h2>
+                    <p id="whatsappInquiryProduct" class="mt-3 text-sm text-black/60"></p>
+                    <form id="whatsappInquiryForm" action="https://wa.me/918680857511" method="get" target="_blank" rel="noopener noreferrer" class="mt-6 space-y-4">
+                        <div>
+                            <label for="whatsappInquirySize" class="mb-1 block text-sm font-bold">Size</label>
+                            <select id="whatsappInquirySize" class="w-full border px-3 py-3 text-sm" required></select>
+                        </div>
+                        <div>
+                            <label for="whatsappInquiryColor" class="mb-1 block text-sm font-bold">Preferred colour</label>
+                            <input id="whatsappInquiryColor" type="text" class="w-full border px-3 py-3 text-sm" placeholder="Enter your preferred colour" required>
+                        </div>
+                        <input id="whatsappInquiryMessage" type="hidden" name="text">
+                        <button type="submit" class="w-full rounded-xl bg-green-700 py-3 font-bold text-white transition hover:bg-green-800">Continue to WhatsApp</button>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(inquiryPopup);
+            let selectedInquiryProduct = null;
+            arrivalsSection.querySelectorAll('.whatsapp-inquiry-btn').forEach((button) => {
+                button.addEventListener('click', () => {
+                    selectedInquiryProduct = { name: button.dataset.productName };
+                    document.getElementById('whatsappInquiryProduct').textContent = selectedInquiryProduct.name;
+                    const sizeSelect = document.getElementById('whatsappInquirySize');
+                    sizeSelect.replaceChildren(new Option('Select your size', ''));
+                    button.dataset.productSizes.split(',').forEach((size) => sizeSelect.add(new Option(size, size)));
+                    document.getElementById('whatsappInquiryColor').value = '';
+                    inquiryPopup.classList.remove('hidden');
+                    inquiryPopup.classList.add('flex');
+                    sizeSelect.focus();
+                });
+            });
+            const closeInquiryPopup = () => {
+                inquiryPopup.classList.add('hidden');
+                inquiryPopup.classList.remove('flex');
+                selectedInquiryProduct = null;
+            };
+            document.getElementById('closeWhatsAppInquiry').addEventListener('click', closeInquiryPopup);
+            inquiryPopup.addEventListener('click', (event) => {
+                if (event.target === inquiryPopup) closeInquiryPopup();
+            });
+            document.getElementById('whatsappInquiryForm').addEventListener('submit', () => {
+                if (!selectedInquiryProduct) return;
+                const size = document.getElementById('whatsappInquirySize').value;
+                const color = document.getElementById('whatsappInquiryColor').value.trim();
+                document.getElementById('whatsappInquiryMessage').value =
+                    `Hi, I would like to know the price of ${selectedInquiryProduct.name}. My size is: ${size}. My preferred colour is: ${color}.`;
+                closeInquiryPopup();
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') closeInquiryPopup();
+            });
             if (window.lucide) window.lucide.createIcons();
             const staticRoutes = { 'shop.php': 'shop.html', 'cart.php': 'cart.html', 'my-orders.php': 'track-order.html' };
             document.querySelectorAll('a[href]').forEach((link) => {

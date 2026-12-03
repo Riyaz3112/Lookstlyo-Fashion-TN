@@ -142,29 +142,11 @@
                 <div class="flex items-center space-x-4 text-sm font-semibold uppercase tracking-[.12em] text-black/70">
                     <a href="index.html" class="transition hover:text-amber-700">Home</a>
                     <a href="shop.html" class="transition hover:text-amber-700">Shop</a>
-                    <a href="admin.html" class="rounded-full bg-[#151515] px-4 py-2 text-white transition hover:bg-amber-700">Admin</a>
+                    <a href="checkout.html" class="rounded-full bg-green-700 px-4 py-2 text-white transition hover:bg-green-800">Order on WhatsApp</a>
                 </div>
             </div>
         </div>
     </nav>
-
-    <!-- Opening Soon Banner -->
-    <div id="openingBanner" class="bg-gradient-to-r from-[#1d1d1d] via-[#171717] to-[#2d1d0c] text-white px-4 py-4 shadow-lg">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <div class="flex-1">
-                <h3 class="font-bold text-lg mb-1">Premium Sportswear & Everyday Fashion</h3>
-                <p class="text-sm text-white/80">Shop No. 2, Opposite Post Office, Pakkirithakka, Tirupathur Main Road, Jolarpattai – 635853</p>
-            </div>
-            <div class="flex gap-2">
-                <a href="https://www.google.com/maps/search/?api=1&query=Shop+No.+2,+Opposite+Post+Office,+Pakkirithakka,+Tirupathur+Main+Road,+Jolarpattai+635853" target="_blank" rel="noopener noreferrer" class="bg-white text-[#151515] font-bold px-4 py-2 rounded-full hover:bg-gray-100 transition text-sm">
-                    View on Map
-                </a>
-                <button onclick="closeBanner()" class="text-white hover:text-gray-200 text-xl font-bold">
-                    ✕
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- Cart Section -->
     <section class="py-12 px-4 sm:px-6 lg:px-8">
@@ -197,10 +179,6 @@
     </section>
 
     <script>
-        function closeBanner() {
-            document.getElementById('openingBanner').style.display = 'none';
-        }
-
         // Load and display cart items
         function loadCart() {
             const cart = JSON.parse(localStorage.getItem('cart') || '[]');
